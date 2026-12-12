@@ -1,0 +1,26 @@
+name: Cek Web Profile
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  validasi-html:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil kode dari repository
+        uses: actions/checkout@v4
+
+      - name: Pastikan file index.html ada
+        run: |
+          if [ ! -f "index.html" ]; then
+            echo "ERROR: index.html tidak ditemukan!"
+            exit 1
+          fi
+          echo "OK: index.html ditemukan."
+
+      - name: Cek tag title dan body di index.html
+        run: |
+          grep -q "<title>" index.html && echo "OK: Tag <title> valid."
+          grep -q "<body>" index.html && echo "OK: Tag <body> valid."
